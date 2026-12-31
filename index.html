@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,8 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@600;700;800&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
   <style>
     :root {
       --bg-deep: #042126;
@@ -26,13 +26,16 @@
       --silver-3: #9fb2bd;
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    html, body {
+    html,
+    body {
       width: 100%;
       min-height: 100%;
       overflow-x: hidden;
@@ -100,7 +103,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(255,255,255,0.18) 0%, transparent 45%, rgba(0,0,0,0.18) 100%);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0%, transparent 45%, rgba(0, 0, 0, 0.18) 100%);
       pointer-events: none;
     }
 
@@ -123,13 +126,27 @@
     }
 
     @keyframes swayLeft {
-      0%, 100% { transform: rotate(-2.5deg); }
-      50% { transform: rotate(2.8deg); }
+
+      0%,
+      100% {
+        transform: rotate(-2.5deg);
+      }
+
+      50% {
+        transform: rotate(2.8deg);
+      }
     }
 
     @keyframes swayRight {
-      0%, 100% { transform: rotate(2.5deg); }
-      50% { transform: rotate(-2.8deg); }
+
+      0%,
+      100% {
+        transform: rotate(2.5deg);
+      }
+
+      50% {
+        transform: rotate(-2.8deg);
+      }
     }
 
     /* Main centered card/stage */
@@ -187,8 +204,15 @@
     }
 
     @keyframes floatLogo {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
     }
 
     /* Heading: KING */
@@ -199,16 +223,14 @@
       letter-spacing: 0.14em;
       line-height: 1.02;
       padding-left: 0.14em;
-      background: linear-gradient(
-        110deg,
-        var(--silver-3) 0%,
-        var(--silver-1) 24%,
-        var(--silver-2) 40%,
-        #ffffff 50%,
-        var(--silver-2) 60%,
-        var(--silver-3) 80%,
-        var(--silver-1) 100%
-      );
+      background: linear-gradient(110deg,
+          var(--silver-3) 0%,
+          var(--silver-1) 24%,
+          var(--silver-2) 40%,
+          #ffffff 50%,
+          var(--silver-2) 60%,
+          var(--silver-3) 80%,
+          var(--silver-1) 100%);
       background-size: 240% 100%;
       -webkit-background-clip: text;
       background-clip: text;
@@ -219,8 +241,13 @@
     }
 
     @keyframes shineHeading {
-      0% { background-position: 180% 50%; }
-      100% { background-position: -60% 50%; }
+      0% {
+        background-position: 180% 50%;
+      }
+
+      100% {
+        background-position: -60% 50%;
+      }
     }
 
     /* Ribbon: AD SETUP */
@@ -304,13 +331,16 @@
     }
 
     @keyframes glowButton {
-      0%, 100% {
+
+      0%,
+      100% {
         box-shadow:
           0 0 22px rgba(255, 107, 87, 0.5),
           0 0 44px rgba(255, 107, 87, 0.25),
           0 12px 28px rgba(0, 0, 0, 0.45),
           inset 0 2px 6px rgba(255, 255, 255, 0.35);
       }
+
       50% {
         box-shadow:
           0 0 34px rgba(255, 107, 87, 0.85),
@@ -349,6 +379,7 @@
 
     /* Respect reduced-motion preferences */
     @media (prefers-reduced-motion: reduce) {
+
       .banner-left,
       .banner-right,
       .logo-wrap,
@@ -364,6 +395,7 @@
     }
   </style>
 </head>
+
 <body>
   <canvas id="particles" aria-hidden="true"></canvas>
 
@@ -395,7 +427,8 @@
     <div class="logo-wrap">
       <div class="logo-diamond">
         <!-- Rocket symbol -->
-        <svg class="logo-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Rocket logo">
+        <svg class="logo-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-label="Rocket logo">
           <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
           <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
           <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
@@ -409,26 +442,15 @@
 
     <div class="ribbon-wrap">
       <div class="ribbon-tail ribbon-tail-left" aria-hidden="true"></div>
-      <div class="ribbon">AD SETUP</div>
+      <div class="ribbon">Prediction</div>
       <div class="ribbon-tail ribbon-tail-right" aria-hidden="true"></div>
     </div>
 
-    <a
-      id="join-btn"
-      class="cta-btn"
-      href="https://t.me/+-OPDNv3TVHJhMzg1"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
+    <a id="join-btn" class="cta-btn" href="https://t.me/+-OPDNv3TVHJhMzg1" target="_blank" rel="noopener noreferrer">
       JOIN NOW
     </a>
 
-    <a
-      class="handle-pill"
-      href="https://t.me/growboostai"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
+    <a class="handle-pill" href="https://t.me/growboostai" target="_blank" rel="noopener noreferrer">
       @GROWBOOSTAI
     </a>
   </main>
@@ -560,4 +582,5 @@
     })();
   </script>
 </body>
+
 </html>
