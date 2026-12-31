@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KING — AD SETUP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-deep: #042126;
+      --bg-mid: #083840;
+      --bg-glow: #0d525c;
+      --coral: #ff6b57;
+      --coral-dark: #e04a38;
+      --coral-light: #ff8c7a;
+      --ribbon: #126b7a;
+      --ribbon-light: #1e8fa3;
+      --ribbon-dark: #0b4a56;
+      --silver-1: #ffffff;
+      --silver-2: #d8e2e8;
+      --silver-3: #9fb2bd;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 50% 35%, var(--bg-glow) 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+      color: #f1f5f9;
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 2rem 1rem 2.5rem;
+    }
+
+    /* Floating particles canvas */
+    #particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Hanging Banners */
+    .banner {
+      position: fixed;
+      top: -6px;
+      width: clamp(54px, 11vw, 88px);
+      height: clamp(115px, 22vw, 175px);
+      z-index: 1;
+      transform-origin: top center;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
+      pointer-events: none;
+    }
+
+    .banner-left {
+      left: clamp(10px, 5vw, 64px);
+      animation: swayLeft 4.8s ease-in-out infinite;
+    }
+
+    .banner-right {
+      right: clamp(10px, 5vw, 64px);
+      animation: swayRight 5.2s ease-in-out infinite;
+    }
+
+    .banner-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, var(--coral-light) 0%, var(--coral) 55%, var(--coral-dark) 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 18%;
+    }
+
+    .banner-body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,0.18) 0%, transparent 45%, rgba(0,0,0,0.18) 100%);
+      pointer-events: none;
+    }
+
+    .banner-body::after {
+      content: '';
+      position: absolute;
+      inset: 6px 6px 14% 6px;
+      border: 1.5px solid rgba(255, 240, 235, 0.45);
+      clip-path: polygon(0 0, 100% 0, 100% 84%, 50% 100%, 0 84%);
+      pointer-events: none;
+    }
+
+    .banner-icon {
+      width: 52%;
+      height: auto;
+      color: #fff5f2;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28));
+    }
+
+    @keyframes swayLeft {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.8deg); }
+    }
+
+    @keyframes swayRight {
+      0%, 100% { transform: rotate(2.5deg); }
+      50% { transform: rotate(-2.8deg); }
+    }
+
+    /* Main centered card/stage */
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2.5rem 1.25rem 1rem;
+    }
+
+    /* Diamond-shaped logo badge */
+    .logo-wrap {
+      margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+      animation: floatLogo 3.6s ease-in-out infinite;
+    }
+
+    .logo-diamond {
+      position: relative;
+      width: clamp(104px, 24vw, 136px);
+      height: clamp(104px, 24vw, 136px);
+      transform: rotate(45deg);
+      border-radius: 20px;
+      background: linear-gradient(135deg, #1b7f91 0%, #0d4b56 50%, #072c33 100%);
+      border: 3px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 0 0 6px rgba(18, 107, 122, 0.35),
+        0 0 36px rgba(255, 107, 87, 0.35),
+        0 18px 36px rgba(0, 0, 0, 0.5),
+        inset 0 0 22px rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-diamond::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 138, 120, 0.6);
+      pointer-events: none;
+    }
+
+    .logo-symbol {
+      transform: rotate(-45deg);
+      width: 56%;
+      height: 56%;
+      color: #ffffff;
+      filter: drop-shadow(0 4px 10px rgba(255, 107, 87, 0.55));
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Heading: KING */
+    .heading {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(3.1rem, 12vw, 5.2rem);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      line-height: 1.02;
+      padding-left: 0.14em;
+      background: linear-gradient(
+        110deg,
+        var(--silver-3) 0%,
+        var(--silver-1) 24%,
+        var(--silver-2) 40%,
+        #ffffff 50%,
+        var(--silver-2) 60%,
+        var(--silver-3) 80%,
+        var(--silver-1) 100%
+      );
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55));
+      animation: shineHeading 3.8s linear infinite;
+      margin-bottom: 0.9rem;
+    }
+
+    @keyframes shineHeading {
+      0% { background-position: 180% 50%; }
+      100% { background-position: -60% 50%; }
+    }
+
+    /* Ribbon: AD SETUP */
+    .ribbon-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: clamp(2rem, 5vw, 2.75rem);
+    }
+
+    .ribbon {
+      position: relative;
+      background: linear-gradient(180deg, var(--ribbon-light) 0%, var(--ribbon) 60%, var(--ribbon-dark) 100%);
+      color: #f1f5f9;
+      font-size: clamp(0.95rem, 3.2vw, 1.2rem);
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      padding: 0.68rem 2.2rem 0.68rem calc(2.2rem + 0.28em);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-bottom: 1.5px solid rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+      z-index: 2;
+      white-space: nowrap;
+    }
+
+    .ribbon-tail {
+      position: relative;
+      width: 28px;
+      height: 36px;
+      background: var(--ribbon-dark);
+      z-index: 1;
+      margin-top: 10px;
+    }
+
+    .ribbon-tail-left {
+      margin-right: -10px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%);
+    }
+
+    .ribbon-tail-right {
+      margin-left: -10px;
+      clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%);
+    }
+
+    /* JOIN NOW Button */
+    .cta-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      width: min(100%, 320px);
+      padding: 1.12rem 2.2rem;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--coral-light) 0%, var(--coral) 45%, var(--coral-dark) 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: clamp(1.05rem, 3.6vw, 1.25rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 2px solid rgba(255, 240, 235, 0.65);
+      box-shadow:
+        0 0 24px rgba(255, 107, 87, 0.55),
+        0 12px 28px rgba(0, 0, 0, 0.45),
+        inset 0 2px 6px rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+      animation: glowButton 2.4s ease-in-out infinite;
+      margin-bottom: clamp(1.8rem, 4vw, 2.4rem);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.06);
+    }
+
+    .cta-btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    @keyframes glowButton {
+      0%, 100% {
+        box-shadow:
+          0 0 22px rgba(255, 107, 87, 0.5),
+          0 0 44px rgba(255, 107, 87, 0.25),
+          0 12px 28px rgba(0, 0, 0, 0.45),
+          inset 0 2px 6px rgba(255, 255, 255, 0.35);
+      }
+      50% {
+        box-shadow:
+          0 0 34px rgba(255, 107, 87, 0.85),
+          0 0 64px rgba(255, 107, 87, 0.45),
+          0 12px 30px rgba(0, 0, 0, 0.5),
+          inset 0 2px 8px rgba(255, 255, 255, 0.45);
+      }
+    }
+
+    /* Bottom pill: @GROWBOOSTAI (no verified tick) */
+    .handle-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.35rem;
+      border-radius: 999px;
+      background: rgba(8, 56, 64, 0.72);
+      border: 1.5px solid rgba(216, 226, 232, 0.32);
+      color: #d8e2e8;
+      text-decoration: none;
+      font-size: clamp(0.82rem, 2.6vw, 0.92rem);
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .handle-pill:hover {
+      background: rgba(18, 107, 122, 0.78);
+      border-color: rgba(255, 140, 122, 0.7);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Respect reduced-motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .banner-left,
+      .banner-right,
+      .logo-wrap,
+      .heading,
+      .cta-btn {
+        animation: none !important;
+      }
+
+      .cta-btn,
+      .handle-pill {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <!-- Hanging Banners -->
+  <div class="banner banner-left" aria-hidden="true">
+    <div class="banner-body">
+      <!-- Bar-chart icon -->
+      <svg class="banner-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="3" y="13" width="4" height="8" rx="1" />
+        <rect x="10" y="8" width="4" height="13" rx="1" />
+        <rect x="17" y="3" width="4" height="18" rx="1" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="banner banner-right" aria-hidden="true">
+    <div class="banner-body">
+      <!-- Bar-chart icon -->
+      <svg class="banner-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="3" y="13" width="4" height="8" rx="1" />
+        <rect x="10" y="8" width="4" height="13" rx="1" />
+        <rect x="17" y="3" width="4" height="18" rx="1" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Centered Main Content -->
+  <main class="stage">
+    <div class="logo-wrap">
+      <div class="logo-diamond">
+        <!-- Rocket symbol -->
+        <svg class="logo-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Rocket logo">
+          <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+          <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+          <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+          <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+          <circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+    </div>
+
+    <h1 class="heading">KING</h1>
+
+    <div class="ribbon-wrap">
+      <div class="ribbon-tail ribbon-tail-left" aria-hidden="true"></div>
+      <div class="ribbon">AD SETUP</div>
+      <div class="ribbon-tail ribbon-tail-right" aria-hidden="true"></div>
+    </div>
+
+    <a
+      id="join-btn"
+      class="cta-btn"
+      href="https://t.me/+-OPDNv3TVHJhMzg1"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      JOIN NOW
+    </a>
+
+    <a
+      class="handle-pill"
+      href="https://t.me/growboostai"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      @GROWBOOSTAI
+    </a>
+  </main>
+
+  <script>
+    // Replace with your actual Meta Pixel ID
+    const PIXEL_ID = "YOUR_PIXEL_ID";
+    const JOIN_URL = "https://t.me/+-OPDNv3TVHJhMzg1";
+
+    // Meta Pixel initialization
+    (function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod
+          ? n.callMethod.apply(n, arguments)
+          : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = true;
+      n.version = "2.0";
+      n.queue = [];
+      t = b.createElement(e);
+      t.async = true;
+      t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+
+    try {
+      if (typeof window.fbq === "function") {
+        window.fbq("init", PIXEL_ID);
+        window.fbq("track", "PageView");
+      }
+    } catch (err) {
+      // Ignore if Pixel is blocked
+    }
+
+    // Track Lead event once per visit, then open the link after 300 ms
+    let leadFired = false;
+    const joinBtn = document.getElementById("join-btn");
+
+    if (joinBtn) {
+      joinBtn.addEventListener("click", function (event) {
+        event.preventDefault();
+
+        if (!leadFired) {
+          leadFired = true;
+          try {
+            if (typeof window.fbq === "function") {
+              window.fbq("track", "Lead");
+            }
+          } catch (err) {
+            // Still open the link if Pixel is blocked
+          }
+        }
+
+        window.setTimeout(function () {
+          window.open(JOIN_URL, "_blank", "noopener,noreferrer");
+        }, 300);
+      });
+    }
+
+    // Subtle floating particles (respects prefers-reduced-motion)
+    (function initParticles() {
+      const reducedMotion =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const canvas = document.getElementById("particles");
+      if (!canvas || reducedMotion) return;
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let particles = [];
+      const count = 32;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function createParticle() {
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.2 + 0.8,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -(Math.random() * 0.35 + 0.12),
+          alpha: Math.random() * 0.45 + 0.15,
+          coral: Math.random() > 0.65
+        };
+      }
+
+      resize();
+      for (let i = 0; i < count; i++) {
+        particles.push(createParticle());
+      }
+
+      window.addEventListener("resize", resize);
+
+      function tick() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.y < -10) {
+            p.y = height + 10;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.coral
+            ? "rgba(255, 130, 110, " + p.alpha + ")"
+            : "rgba(216, 226, 232, " + p.alpha + ")";
+          ctx.fill();
+        }
+        window.requestAnimationFrame(tick);
+      }
+
+      tick();
+    })();
+  </script>
+</body>
+</html>
